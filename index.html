@@ -374,7 +374,6 @@ function startSurprise() {
 const drawMidiNotes = (() => {
   const score = [[94,37,50,3571,1],[140,56,39,3773,2],[141,49,40,3523,1],[144,68,71,529,0],[163,61,39,3773,2],[165,68,46,616,3],[186,64,39,3773,2],[188,56,42,2793,1],[633,61,41,1296,1],[640,80,47,265,0],[871,76,72,671,0],[892,76,47,758,3],[1091,64,45,1296,1],[1600,76,59,498,0],[2064,75,64,498,0],[2069,61,43,1296,1],[2528,76,60,508,0],[3002,78,75,520,0],[3019,56,41,960,1],[3023,78,50,607,3],[3488,76,60,530,0],[3498,61,35,480,1],[3934,33,50,3571,1],[3980,52,39,3773,2],[3981,45,40,3523,1],[3984,75,65,529,0],[4003,57,39,3773,2],[4026,61,39,3773,2],[4028,52,42,2796,1],[4476,57,41,1296,1],[4480,76,58,520,0],[4940,61,45,1296,1],[4966,73,71,507,0],[4987,73,46,594,3],[5440,75,50,498,0],[5904,71,66,498,0],[5916,57,43,1296,1],[6368,73,58,508,0],[6842,69,62,520,0],[6862,52,41,960,1],[6863,69,37,607,3],[7328,71,54,530,0],[7374,57,35,480,1],[7774,40,50,3571,1],[7820,52,45,3773,2],[7821,47,40,3523,1],[7824,68,73,2346,0],[7843,56,45,3773,2],[7845,68,48,2664,3],[7866,59,45,3773,2],[7868,52,42,1371,1],[8324,56,41,1296,1],[8800,59,45,1296,1],[9277,52,38,1296,1],[9280,71,47,1008,0],[9745,56,43,1296,1],[10208,68,43,980,0],[10234,59,39,1296,1],[10695,52,41,960,1],[11168,66,51,1882,0],[11188,56,35,480,1],[11614,44,50,3571,1],[11660,56,39,3773,2],[11661,51,40,3523,1],[11683,59,39,3773,2],[11706,63,39,3773,2],[11708,56,42,1356,1],[12125,59,41,1296,1],[12636,63,45,1296,1],[13103,56,38,1296,1],[13120,71,43,998,0],[13582,59,43,1296,1],[14048,68,40,1418,0],[14062,63,39,1296,1],[15454,37,52,3571,1],[15500,56,46,3773,2],[15501,49,42,3523,1],[15504,68,74,529,0],[15523,61,46,3773,2],[15525,68,46,616,3],[15546,64,46,3773,2],[15548,56,44,1366,1],[16000,80,50,265,0],[16004,61,44,1296,1],[16021,80,22,351,3],[16231,76,75,671,0],[16252,76,47,690,3],[16484,64,48,1296,1],[16952,56,41,1296,1],[16960,76,62,498,0],[16981,76,34,584,3],[17424,75,67,498,0],[17445,75,39,585,3],[17448,61,46,1296,1],[17888,76,63,508,0],[17910,76,35,593,3],[17922,64,42,1296,1],[18362,78,78,520,0],[18383,78,50,607,3],[18385,56,44,960,1],[18848,76,63,530,0],[18870,76,35,615,3],[18872,61,38,480,1],[19294,33,52,3571,1],[19340,52,46,3773,2],[19341,45,42,3523,1],[19344,75,68,529,0],[19363,57,46,3773,2],[19365,75,40,616,3],[19386,61,46,3773,2],[19388,52,44,1361,1],[19837,57,44,1296,1],[19840,76,61,520,0],[19861,76,33,606,3],[20297,61,48,1296,1],[20326,73,74,507,0],[20347,73,46,594,3],[20787,52,41,1296,1],[20800,75,53,498,0],[20821,75,25,584,3],[21264,71,69,498,0],[21274,57,46,1296,1],[21285,71,41,585,3],[21728,73,61,508,0],[21736,61,42,1296,1],[21750,73,33,593,3],[22202,69,65,520,0],[22223,69,37,607,3],[22226,52,44,960,1],[22688,71,57,530,0],[22709,57,38,480,1],[22710,71,29,615,3],[23134,40,52,3571,1],[23180,52,52,3773,2],[23181,47,42,3523,1],[23184,68,76,2346,0],[23203,56,52,3773,2],[23205,68,48,2664,3],[23226,59,52,3773,2],[23228,52,44,1368,1],[23669,56,44,1296,1],[24155,59,48,1296,1],[24634,52,41,1296,1],[24640,71,47,1008,0],[25119,56,46,1296,1],[25568,68,43,980,0],[25591,64,42,1296,1],[26061,52,44,960,1],[26528,66,51,1882,0],[26541,56,38,480,1],[26974,44,52,3571,1],[27020,56,46,3773,2],[27021,51,42,3523,1],[27043,59,46,3773,2],[27066,63,46,3773,2],[27068,56,44,1345,1],[27498,59,44,1296,1],[27997,63,48,1296,1],[28451,56,41,1296,1],[28950,59,46,1296,1],[29432,66,42,1296,1],[30739,37,48,1459,1],[30793,49,48,1459,1],[30847,56,48,1459,1],[30900,61,48,1460,1],[30954,64,48,1459,1],[31008,68,60,1459,0],[31027,68,31,1469,3]];
   const ticksPerSecond = 960;
-  const riseSpeed = 62;
   const smooth = value => {
     const progress = Math.max(0, Math.min(1, value));
     return progress * progress * (3 - 2 * progress);
@@ -425,59 +424,74 @@ const drawMidiNotes = (() => {
     return sprite;
   }
 
-  const notes = [];
-  for (const [tick,pitch,velocity,hold,voice] of score) {
-    const start = tick/ticksPerSecond;
+  const notes = score.map(([tick,pitch,velocity,hold,voice]) => {
     const sustain = hold/ticksPerSecond;
     const strength = velocity/80;
-    const y = 1160 - (pitch-33)*20;
-    const prior = notes.filter(other => start < other.end);
-    const doubled = prior.find(other =>
-      other.pitch===pitch && start-other.start<.12 && other.voice!==voice
-      && Math.abs(other.sustain-sustain)<.32);
-    const note = {
-      start, pitch, voice, y, sustain, end:start+sustain+.72,
-      size: 33 + 16*strength,
-      opacity: [.97,.62,.44,.8][voice]*(.55+.45*strength),
-      side: voice===1 ? -1 : 1,
+    return {
+      start:tick/ticksPerSecond, end:(tick+hold)/ticksPerSecond, pitch,
+      size: 34 + 17*strength,
+      attack:Math.min(.075,sustain*.19),
+      release:Math.min(.24,sustain*.31),
+      opacity: [.99,.64,.50,.85][voice]*(.55+.45*strength),
       sprite: symbol(pitch,sustain,voice)
     };
-    if (doubled) {
-      note.y = doubled.y - riseSpeed*(start-doubled.start);
-      note.side = doubled.side;
-      note.size = doubled.size;
-    } else {
-      const free = (side,row) => prior.every(other => other.side!==side ||
-        Math.abs(other.y-riseSpeed*(start-other.start)-row)>=48);
-      for (let gap=0;gap<200;gap+=4) {
-        const row = [y+gap,y-gap].find(row=>free(note.side,row) || free(-note.side,row));
-        if (row===undefined) continue;
-        if (!free(note.side,row)) note.side *= -1;
-        note.y=row;
-        break;
-      }
+  });
+
+  let lastWidth, lastHeight;
+  function placeNotes(halfWidth,halfHeight) {
+    lastWidth=halfWidth;
+    lastHeight=halfHeight;
+    let seed=2027;
+    function random() {
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return seed/4294967296;
     }
-    notes.push(note);
+    const placed=[];
+    for(const note of notes) {
+      const nearby=placed.filter(other=>other.end+.34>note.start);
+      let best=-Infinity;
+      for(let index=0;index<100;index++) {
+        const x=index%4===0 ? (random()<.5 ? -1 : 1)*(halfWidth-29-random()*11) :
+          (random()*2-1)*(halfWidth-30);
+        const y=640+(random()*2-1)*(halfHeight-42);
+        const side=Math.abs(x);
+        if(y>69 && y<794 && side<Math.min(326,halfWidth-45)) {
+          if(note.end>26 || note.start<6.5 || y<680 || side<213) continue;
+        }
+        if(y>=794 && y<1085 && note.start<14 && x>-303 && x<156) continue;
+        if(y>=794 && y<1085 && note.end>13.4 && side<192) continue;
+        if(y>=876 && y<1235 && note.end>18.5 && side<290) continue;
+        if(y>1090 && x>halfWidth-295) continue;
+        let spacing=Infinity;
+        for(const other of nearby) spacing=Math.min(spacing,Math.hypot(x-other.x,y-other.y));
+        const target=1090-(note.pitch-33)*19;
+        const quality=Math.min(spacing,180)+random()*95-Math.abs(y-target)*.07;
+        if(quality>best) {
+          best=quality;
+          note.x=x;
+          note.y=y;
+        }
+      }
+      if (best===-Infinity) {
+        note.x=halfWidth-33;
+        note.y=135+random()*580;
+      }
+      placed.push(note);
+    }
   }
 
   return (ctx,time,scale,cx,top) => {
-    const half = cx/scale;
-    const space = Math.max(0,half-360);
+    const halfWidth=cx/scale, halfHeight=640+top/scale;
+    if (lastWidth!==halfWidth || lastHeight!==halfHeight) placeNotes(halfWidth,halfHeight);
     ctx.save();
     ctx.setTransform(scale,0,0,scale,cx,top);
     for (const note of notes) {
       if (time<note.start) break;
       if (time>=note.end) continue;
-      const age = time-note.start;
-      const y = note.y-riseSpeed*age;
-      const distance = Math.min(half-28,327 + space*(.27+.44*(note.pitch-33)/47));
-      const x = note.side*(distance+3*Math.sin(age*1.1));
-      const release = smooth((age-note.sustain)/.72);
-      const arrival = smooth(age/.105);
-      const fadeAtEdge = smooth((y+top/scale)/85);
-      const radius = note.size*(.94+.06*arrival);
-      ctx.globalAlpha = note.opacity*arrival*(1-release)*fadeAtEdge;
-      ctx.drawImage(note.sprite,x-radius,y-radius,2*radius,2*radius);
+      const onset=smooth((time-note.start)/note.attack);
+      const tail=smooth((note.end-time)/note.release);
+      ctx.globalAlpha=note.opacity*onset*tail;
+      ctx.drawImage(note.sprite,note.x-note.size,note.y-note.size,2*note.size,2*note.size);
     }
     ctx.restore();
   };
