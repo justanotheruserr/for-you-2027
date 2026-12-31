@@ -250,7 +250,6 @@ button[aria-pressed="true"] .off,button[aria-pressed="false"] .on{display:none}
       <path fill="#fff0f6" d="M105 0Q106 10 115 11Q106 12 105 22Q104 12 95 11Q104 10 105 0M9 52Q10 59 16 60Q10 61 9 68Q8 61 2 60Q8 59 9 52"/>
     </svg>
     <h1>For you</h1>
-    <p id="desktop-message" hidden>Sorry love, you can't view this on your phone</p>
     <dl class="clock" role="timer" aria-label="Time until local midnight" hidden>
       <div><dt>Days</dt><dd>--</dd></div>
       <div><dt>Hours</dt><dd>--</dd></div>
@@ -1691,9 +1690,10 @@ return (() => {
     if (userAgentData?.mobile || /Android|iOS/i.test(userAgentData?.platform || '')) return true;
     if (/Android|iPhone|iPad|iPod|Mobile|Tablet|Silk\/|Kindle|Opera Mini|IEMobile/i.test(userAgent)) return true;
     if (!maxTouchPoints) return false;
-    if (/Macintosh|MacIntel|iP(hone|ad|od)|Linux (arm|aarch)/i.test(platform + ' ' + userAgent)) return true;
+    if (/Macintosh|MacIntel|iP(hone|ad|od)/i.test(platform + ' ' + userAgent)) return true;
+    if (/Windows NT|CrOS/i.test(userAgent) && /^(Win|Chrome OS)/i.test(userAgentData?.platform || platform)) return false;
     return matchMedia('(pointer: coarse) and (any-hover: none)').matches ||
-      Math.min(screen.width, screen.height) < 600;
+      (matchMedia('(any-pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
   }
   const digits = gate.querySelectorAll('dd');
   const countdown = gate.querySelector('.clock');
@@ -1713,7 +1713,10 @@ return (() => {
     countdown.remove();
     unlockDate.remove();
     document.getElementById('surprise').remove();
-    gate.querySelector('#desktop-message').hidden = false;
+    const notice = document.createElement('p');
+    notice.id = 'desktop-message';
+    notice.textContent = "Sorry love, you can't view this on your phone";
+    gate.querySelector('.keepsake').append(notice);
     window.addEventListener('resize',resizeSky);
     resizeSky();
     return;
